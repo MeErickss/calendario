@@ -1,14 +1,25 @@
-import { useState } from 'react'
-import NoticeCalendar from './components/Calendar'
+import React from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+} from "react-router-dom";
+import "antd/dist/reset.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+import { Inicio } from "./pages/Inicio"
+import { Pagina404 } from "./pages/Pagina404";
+
+export function App() {
 
   return (
-    <div>
-      <NoticeCalendar/>
-    </div>
+    <Router>
+      <Routes>
+        {/* Rota de login */}
+        <Route path="/" element={<Inicio />} />
+
+        <Route path="*" element={<Pagina404 />} />
+      </Routes>
+    </Router>
   )
 }
 
-export default App
